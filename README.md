@@ -19,6 +19,12 @@ Social Street Smart is a Chrome extension aimed at making the internet a safer a
 
 ## Quick Start
 
+### Prerequisites
+
+- Node.js (v14+)
+- Python (v3.8+)
+- Docker and Docker Compose
+
 ### Frontend (Chrome Extension)
 
 ```bash
@@ -29,6 +35,11 @@ npm run build
 ```
 ### Load the 'dist' folder as an unpacked extension in Chrome
 
+- Open Chrome and go to `chrome://extensions/`
+- Enable "Developer mode"
+- Click "Load unpacked" and select the `dist` folder
+
+Any changes to the source code require rebuilding the extension and reloading it in Chrome.
 
 ### Backend Servers
 
@@ -63,9 +74,65 @@ Social-Street-Smart/
 - Image Disinformation API: `http://localhost:5003/analyze`
 - News Origin API: `http://localhost:5004/origin`
 
+`docker compose up` starts all of these services locally.
+
+### Deployed Docker Images on Render
+
+- DockerHub: https://hub.docker.com/repository/docker/vishav9933
+- Click bait API: https://sss-click-bait-latest.onrender.com/
+- SSL API: https://sss-ssl-latest.onrender.com/
+- Hate speech API: https://sss-hate-speech-latest.onrender.com/
+- FakeNews API: https://social-street-smart-latest.onrender.com/
+
+## Extracting Data and Models
+
+Some data and models are too large to be included in the GitHub repository. Follow these steps to obtain and set up the necessary files:
+
+### Fake News Model
+
+1. Download the Fake News datasets from Kaggle: [AOSSIE Fake News Detection Datasets](https://www.kaggle.com/ad6398/aossie-fake-news-detection-datasets)
+2. Extract and place the files in `server/fakeNewsAPI/ML/` and `server/fakeNews/predictions/ML/`
+3. Download the GloVe word embeddings (glove.6B.100d.txt) from [Stanford NLP](https://nlp.stanford.edu/projects/glove/) and place it in both directories mentioned above
+
+### Click-Bait Model
+
+1. Download the Click-Bait dataset from Kaggle: [AOSSIE Click-Bait Dataset](https://www.kaggle.com/ad6398/aossie-click-bait-dataset)
+2. Extract and place the files in the appropriate directory under `ML/clickbait/`
+
+### Google News Vectors
+
+1. Download the Google News vector dataset from Kaggle: [Google News Vectors](https://www.kaggle.com/datasets/adarshsng/googlenewsvectors)
+2. Extract and place the files in the appropriate directory under `ML/`
+
+### Toxic Comment/Hate Speech Models
+
+1. Download the GloVe word embeddings (glove.6B.zip) from [Stanford NLP](https://nlp.stanford.edu/data/glove.6B.zip)
+2. Extract and place the files in `Toxic Comment/Data/glove.6B/`
+3. Download the Toxic Comment Classification Challenge dataset from Kaggle: [Jigsaw Toxic Comment Classification Challenge](https://www.kaggle.com/c/jigsaw-toxic-comment-classification-challenge/data)
+4. Extract and place the files in `Toxic Comment/Data/toxic-comment/`
+
+### Image API Credentials
+
+1. Follow the instructions in this video to generate Google App Credentials: [Generate Google App Credentials](https://youtu.be/1Oz5TfwvhfQ)
+2. Save the generated JSON file as `GoogleAppCreds.json` in `server/imageAPI/tmp/`
+
+### News Origin API Key
+
+1. Go to [Google Custom Search API](https://developers.google.com/custom-search/v1/introduction)
+2. Click on "Get a Key" and follow the instructions to create a new project and generate an API key
+3. Create a `.env` file in `server/News_Origin/` and add your API key:
+   ```
+   GOOGLE_API_KEY=your_api_key_here
+   ```
+
+## Code Style
+
+- For Python: Follow PEP 8
+- For JavaScript/TypeScript: Use ESLint with the project's configuration
+
 ## Contributing
 
-We welcome contributions to Social Street Smart! For detailed setup instructions and how to contribute, please see [CONTRIBUTING.md](CONTRIBUTING.md).
+We welcome contributions to Social Street Smart! Please see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
